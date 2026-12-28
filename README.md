@@ -4,9 +4,9 @@
 
 这是一个给 Codex 使用的中文 Skill。输入一个县市名，按当地地标重新选片、逐张 AI 高清重建，最后把八张画面做成一支约 15 秒的横屏短片。
 
-[下载 Skill 安装包](https://github.com/wq13453158060-hue/county-lights/releases/latest/download/county-lights.zip) · [下载柳林样片 MP4](https://github.com/wq13453158060-hue/county-lights/raw/main/examples/liulin.mp4) · [下载配套音频 WAV](https://github.com/wq13453158060-hue/county-lights/raw/main/assets/bed.wav) · [使用范围](MEDIA.md)
+[下载 Skill 安装包](https://github.com/wq13453158060-hue/county-lights/releases/latest/download/county-lights.zip) · [下载柳林样片 MP4](https://github.com/wq13453158060-hue/county-lights/releases/download/v1.0.0/liulin.mp4) · [下载配套音频 WAV](https://github.com/wq13453158060-hue/county-lights/releases/download/v1.0.0/bed.wav) · [使用范围](MEDIA.md)
 
-[![柳林夜景重建版封面，点击查看样片](examples/liulin.jpg)](https://github.com/wq13453158060-hue/county-lights/raw/main/examples/liulin.mp4)
+[![柳林夜景重建版封面，点击查看样片](examples/liulin.jpg)](https://github.com/wq13453158060-hue/county-lights/releases/download/v1.0.0/liulin.mp4)
 
 **样片《点亮山西 · 柳林》**　14.73 秒 · 1920 × 1080 · 30 fps · H.264 / AAC
 
