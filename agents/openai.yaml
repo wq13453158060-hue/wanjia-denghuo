@@ -1,0 +1,4 @@
+interface:
+  display_name: "点亮家乡 · 县城灯火"
+  short_description: "优先城区夜景和灯路，逐张 AI 高清重建，按原声无光晕复色并逐帧验收"
+  default_prompt: "用 $county-lights 给平顺县做一版襄垣逐帧卡点风格的短片。"

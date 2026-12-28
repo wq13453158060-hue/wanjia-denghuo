@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env
+.env.*
+frames/
+delivery/
+proof/
+qc/
+film.json
+grid-*.png
+sheet-*.jpg
+*.dylib
