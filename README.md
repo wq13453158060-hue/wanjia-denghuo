@@ -1,42 +1,46 @@
-# 点亮家乡 · 县城灯火
+# 万家灯火
 
 **让第一声鼓点落在一扇窗上，再沿街道、桥梁和河岸点亮一座城。**
 
 这是一个给 Codex 使用的中文 Skill。输入一个县市名，按当地地标重新选片、逐张 AI 高清重建，最后把八张画面做成一支约 15 秒的横屏短片。
 
-[下载 Skill 安装包](https://github.com/wq13453158060-hue/county-lights/releases/latest/download/county-lights.zip) · [下载柳林样片 MP4](https://github.com/wq13453158060-hue/county-lights/releases/download/v1.0.0/liulin.mp4) · [下载配套音频 WAV](https://github.com/wq13453158060-hue/county-lights/releases/download/v1.0.0/bed.wav) · [使用范围](MEDIA.md)
+[下载 Skill 安装包](https://github.com/wq13453158060-hue/wanjia-denghuo/releases/latest/download/wanjia-denghuo.zip) · [下载柳林样片 MP4](https://github.com/wq13453158060-hue/wanjia-denghuo/releases/download/v1.0.0/liulin.mp4) · [下载配套音频 WAV](https://github.com/wq13453158060-hue/wanjia-denghuo/releases/download/v1.0.0/bed.wav) · [使用范围](MEDIA.md)
 
-[![柳林夜景重建版封面，点击查看样片](examples/liulin.jpg)](https://github.com/wq13453158060-hue/county-lights/releases/download/v1.0.0/liulin.mp4)
+[![柳林夜景重建版封面，点击查看样片](examples/liulin.jpg)](https://github.com/wq13453158060-hue/wanjia-denghuo/releases/download/v1.0.0/liulin.mp4)
 
 **样片《点亮山西 · 柳林》**　14.73 秒 · 1920 × 1080 · 30 fps · H.264 / AAC
 
 先看三个地方。开场的三排拱窗依次亮起，约 3.5 秒时光沿清河桥墩转弯，约 10.3 秒时中央喷泉先亮，停一下再接两侧。画面以实景为参考，八张均经 AI 重建，其中两张由日景模拟夜景。
 
+装好后，新开一个 Codex 会话，直接说「用万家灯火，给山西柳林做一支灯火短片。」
+
 ## 第一次用，从这里开始
 
 ### 1. 安装
 
-下载上面的安装包，解压后，把整个 `county-lights` 文件夹放入 Codex 的技能目录。也可以直接克隆仓库，任选一种方法即可。不要只下载 SKILL.md。
+下载上面的安装包，解压后，把整个 `wanjia-denghuo` 文件夹放入 Codex 的技能目录。也可以直接克隆仓库，任选一种方法即可。不要只下载 SKILL.md。
 
 ```bash
-git clone https://github.com/wq13453158060-hue/county-lights.git "$HOME/.codex/skills/county-lights"
+git clone https://github.com/wq13453158060-hue/wanjia-denghuo.git "$HOME/.codex/skills/wanjia-denghuo"
 ```
 
-检查文件位置为 `~/.codex/skills/county-lights/SKILL.md`。如果已有同名文件夹，先保留自己的改动。重新打开 Codex 会话，输入 `$county-lights` 调用。也可以让 Codex 直接读取解压目录下的 SKILL.md。
+从旧版升级时，请先把旧版技能文件夹移到技能目录之外备份，避免重复加载。
+
+检查文件位置为 `~/.codex/skills/wanjia-denghuo/SKILL.md`。如果已有同名文件夹，先保留自己的改动。重新打开 Codex 会话，输入 `$wanjia-denghuo` 调用。也可以让 Codex 直接读取解压目录下的 SKILL.md。
 
 ### 2. 准备环境
 
 - Python 3.10 或更新版本，安装 NumPy、Pillow。
 - 系统可执行 `ffmpeg` 和 `ffprobe`，FFmpeg 需支持 libx264 和 AAC。
-- 一款支持中文的字体。默认尝试系统宋体、苹方、微软雅黑或 Noto CJK。找不到时设置 `COUNTY_LIGHTS_FONT` 为字体文件的完整路径。
+- 一款支持中文的字体。默认尝试系统宋体、苹方、微软雅黑或 Noto CJK。找不到时设置 `WANJIA_DENGHUO_FONT` 为字体文件的完整路径。
 - Codex 需要有可用的图像编辑能力（imagegen）。自动搜图还需要联网，已有照片也可以直接交给 Codex。图像服务的使用条件与可能产生的费用取决于你的账户。
 
 下面是 macOS / Linux 示例。在制作项目时告诉 Codex 使用这个虚拟环境中的 Python。
 
 ```bash
-K="$HOME/.codex/skills/county-lights"
-python3 -m venv "$HOME/.venvs/county-lights"
-P="$HOME/.venvs/county-lights/bin/python"
+K="$HOME/.codex/skills/wanjia-denghuo"
+python3 -m venv "$HOME/.venvs/wanjia-denghuo"
+P="$HOME/.venvs/wanjia-denghuo/bin/python"
 "$P" -m pip install -r "$K/requirements.txt"
 ffmpeg -version
 ffprobe -version
@@ -46,15 +50,15 @@ ffprobe -version
 
 **从县名开始**
 
-> 用 $county-lights 做一支山西平顺县的灯火短片，第一镜用当地人一眼就能认出的城区地标。逐张做 AI 高清重建，沿真实灯路卡点。请交付视频、封面和发布简介。
+> 用 $wanjia-denghuo 做一支山西平顺县的灯火短片，第一镜用当地人一眼就能认出的城区地标。逐张做 AI 高清重建，沿真实灯路卡点。请交付视频、封面和发布简介。
 
 **手里有照片**
 
-> 用 $county-lights 从我给的照片文件夹里选八张。先看夜景、构图和灯光走势，原图分辨率不用作筛选条件。请保留原图，把每个镜头重建后再做片。
+> 用 $wanjia-denghuo 从我给的照片文件夹里选八张。先看夜景、构图和灯光走势，原图分辨率不用作筛选条件。请保留原图，把每个镜头重建后再做片。
 
 **只想先看选图**
 
-> 用 $county-lights 给我的家乡选图。先出候选联系表，标出每张第一盏灯和重音位置，先别生成或渲染。
+> 用 $wanjia-denghuo 给我的家乡选图。先出候选联系表，标出每张第一盏灯和重音位置，先别生成或渲染。
 
 ## 它怎么做
 
@@ -86,10 +90,10 @@ cd my-county-film
 "$P" -B "$K/scripts/render_lights.py" preview --jobs 2
 # 看完 proof 内的变化过程、细节和镜尾，确认封面与片尾后再导出
 "$P" -B "$K/scripts/render_lights.py" render --jobs 2
-"$P" -B "$K/scripts/finish.py" --name "点亮家乡_第一版"
+"$P" -B "$K/scripts/finish.py" --name "万家灯火_第一版"
 ```
 
-在 `delivery/点亮家乡_第一版/` 取视频、封面和简介。打开 `qc/点亮家乡_第一版/` 查看质检图和 `timing.json`。已有帧序列时，下一版请新开项目目录。渲染内存不足可以改为 `--jobs 1`。
+在 `delivery/万家灯火_第一版/` 取视频、封面和简介。打开 `qc/万家灯火_第一版/` 查看质检图和 `timing.json`。已有帧序列时，下一版请新开项目目录。渲染内存不足可以改为 `--jobs 1`。
 
 ### 换音乐
 

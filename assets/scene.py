@@ -18,7 +18,7 @@ def lettering(im,cover=False,t=1.):
  layer=Image.new('RGBA',im.size,(0,0,0,0));dr=ImageDraw.Draw(layer)
  def spaced(line,sz,xc,yc,spacing,color,ix=1):
   sz,xc,yc,spacing=[round(v*1.5) for v in (sz,xc,yc,spacing)]
-  custom=os.environ.get('COUNTY_LIGHTS_FONT') or config.get('font')
+  custom=os.environ.get('WANJIA_DENGHUO_FONT') or os.environ.get('COUNTY_LIGHTS_FONT') or config.get('font')
   paths=[custom] if custom else [
    '/System/Library/Fonts/Supplemental/Songti.ttc',
    '/System/Library/Fonts/PingFang.ttc',
@@ -26,7 +26,7 @@ def lettering(im,cover=False,t=1.):
    '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc',
    '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc']
   chosen=next((pathlib.Path(p).expanduser() for p in paths if pathlib.Path(p).expanduser().is_file()),None)
-  if chosen is None:raise ValueError('请把 COUNTY_LIGHTS_FONT 设为中文字体的完整路径')
+  if chosen is None:raise ValueError('请把 WANJIA_DENGHUO_FONT 设为中文字体的完整路径')
   face=int(config.get('font_index',0)) if custom else (max(ix,0) if chosen.name=='Songti.ttc' else 2 if chosen.name.startswith('Noto') else 0)
   latin=pathlib.Path('/System/Library/Fonts/Supplemental/Times New Roman.ttf')
   if ix==-1 and not custom and latin.is_file():chosen,face=latin,0
